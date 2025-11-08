@@ -63,6 +63,22 @@ If you encouter "size mismatch for vision_model.embeddings.patch_embedding.weigh
 
 Please make sure that the folder name of the checkpoints is "LLaVA-NeXT-Video-7B-Qwen2", otherwise it may load the model incorrectly. Special thanks to [@JonnesLin](https://github.com/JonnesLin) for his comments.
 
+### Programmatic Inference
+
+The repository now provides a high-level helper that connects feature extraction, adaptive keyframe sampling, and answer generation into a single callable.
+
+```python
+from video_qa import answer_video_query
+
+answer = answer_video_query(
+    "/path/to/video.mp4",
+    "What is the caption of this video? What is the name of advertized product in the video?",
+)
+print(answer)
+```
+
+The helper downloads no assets automatically. Please make sure the BLIP ONNX export (`blip_itm_*_onnx`) and the LLaVA weights (default: `./checkpoints/LLaVA-NeXT-Video-7B-Qwen2`) are in place before running the snippet.
+
 We use [lmms_eval](https://github.com/EvolvingLMMs-Lab/lmms-eval) library to evaluate performance. You can follow their instruction to install the evaluation enviroment.
 
 ```Shell
